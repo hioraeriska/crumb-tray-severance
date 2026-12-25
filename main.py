@@ -15,7 +15,7 @@ LINE = (
 )
 
 
-def validate(text):
+def validate(text: str) -> str:
     if not 1 <= len(text) <= MAX_ENTRY_CHARS:
         raise ValueError(
             f"entry must be 1-{MAX_ENTRY_CHARS} characters, got {len(text)}"

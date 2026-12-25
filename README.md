@@ -13,3 +13,11 @@ Run: `MAKEFUN_OUTPUT_DIR=/tmp/out python3 main.py` then read `/tmp/out/entry.txt
 `validate()` enforces a single line of 1-160 characters with no newline or surrounding whitespace.
 The entry is written to a temporary file in the output directory first.
 It is then moved into place atomically with `os.replace`, so readers never see a partial file.
+
+## Entry design
+
+The excuse follows a grievance-ledger pattern: exact counts first,
+then an irreversible act of compensation, then a two-word verdict.
+Every detail is specific to a neglected kitchen appliance, so the
+punchline lands as a ruling rather than a complaint. The entry is
+written exactly once, atomically, with no trailing newline.
