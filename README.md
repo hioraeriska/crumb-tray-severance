@@ -21,3 +21,19 @@ then an irreversible act of compensation, then a two-word verdict.
 Every detail is specific to a neglected kitchen appliance, so the
 punchline lands as a ruling rather than a complaint. The entry is
 written exactly once, atomically, with no trailing newline.
+
+## Troubleshooting and notes
+
+If the program seems quiet, that silence is expected behaviour.
+Success is signalled only through the exit code and the output file.
+Point the output variable at a fresh folder when testing locally.
+A folder that already holds an old entry can hide a failed rerun.
+Check the byte count after each run instead of eyeballing the text.
+A trailing newline would inflate the size and break the format.
+Length checks run before anything touches the disk.
+That ordering means a bad string can never leave a half-written file.
+The temporary file lives beside its destination on purpose.
+Keeping both on one filesystem makes the final rename atomic.
+Repeated runs should produce byte-identical results every time.
+Any drift between runs points to an accidental edit of the constant.
+When in doubt, compare two runs from separate directories.

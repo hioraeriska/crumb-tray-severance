@@ -15,6 +15,8 @@ LINE = (
 )
 
 
+# Guard rails run before any file work starts, so a malformed
+# string fails loudly instead of landing on disk half-checked.
 def validate(text: str) -> str:
     if not 1 <= len(text) <= MAX_ENTRY_CHARS:
         raise ValueError(
