@@ -1,4 +1,12 @@
+"""Crumb Tray Severance: one-line toaster excuse entry.
+
+Writes the entry to entry.txt in the output directory as a single
+line of at most 160 characters.
+"""
+
 import os
+
+MAX_ENTRY_CHARS = 160
 
 LINE = (
     "After 312 slices, one fork at 6:40, and a crumb tray you have not "
@@ -8,8 +16,10 @@ LINE = (
 
 
 def validate(text):
-    if not 1 <= len(text) <= 160:
-        raise ValueError(f"entry must be 1-160 characters, got {len(text)}")
+    if not 1 <= len(text) <= MAX_ENTRY_CHARS:
+        raise ValueError(
+            f"entry must be 1-{MAX_ENTRY_CHARS} characters, got {len(text)}"
+        )
     if "\n" in text or "\r" in text:
         raise ValueError("entry must be a single line without newline")
     if text != text.strip():

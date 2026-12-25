@@ -7,3 +7,9 @@ One-line excuse from a guilty toaster, written to `/output/entry.txt` as a singl
 [![reward](https://make.fun/badge/u-zbgdsb-the-funniest-one-line-excuse-your-toaster-43c50076/hioraeriska/crumb-tray-severance/reward.svg)](https://make.fun/bounty/u-zbgdsb-the-funniest-one-line-excuse-your-toaster-43c50076?utm_source=github&utm_medium=readme&utm_campaign=u-zbgdsb-the-funniest-one-line-excuse-your-toaster-43c50076)
 
 Run: `MAKEFUN_OUTPUT_DIR=/tmp/out python3 main.py` then read `/tmp/out/entry.txt`.
+
+## Validation
+
+`validate()` enforces a single line of 1-160 characters with no newline or surrounding whitespace.
+The entry is written to a temporary file in the output directory first.
+It is then moved into place atomically with `os.replace`, so readers never see a partial file.
